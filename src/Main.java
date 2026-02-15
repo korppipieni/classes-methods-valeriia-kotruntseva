@@ -36,4 +36,75 @@ void main() {
   System.out.println("Номер phone1: " + phone1.getNumber());
   System.out.println("Номер phone2: " + phone2.getNumber());
   System.out.println("Номер phone3: " + phone3.getNumber());
+
+  System.out.println();
+  System.out.println("Задача 2");
+  System.out.println();
+
+  Person person1 = new Person();
+  person1.fullName = "Петров В.В";
+  person1.age = 30;
+
+  Person person2 = new Person("Иванов А.А", 25);
+
+  System.out.println("| Информация о людях |");
+  System.out.println("Person 1: " + person1.fullName + ", возраст: " + person1.age);
+  System.out.println("Person 2: " + person2.fullName + ", возраст: " + person2.age);
+
+  System.out.println("\nДействия Петрова В.В");
+  person1.move();
+  person1.talk();
+
+
+  System.out.println("\nДействия Иванова А.А");
+  person2.move();
+  person2.talk();
+
+  System.out.println();
+  System.out.println("Задача 3");
+  System.out.println();
+
+  Reader[] readers = new Reader[3];
+  readers[0] = new Reader("Петров В.В.", "12345", "ФИТ", "15.05.1990", "+7-999-111-22-33");
+  readers[1] = new Reader("Иванова А.А.", "12346", "Экономический", "20.08.1995", "+7-999-222-33-44");
+  readers[2] = new Reader("Сидоров П.П.", "12347", "Юридический", "10.03.1992", "+7-999-333-44-55");
+
+  System.out.println("| Информация о читателях |");
+  for (Reader reader : readers) {
+    reader.printInfo();
+  }
+
+  Book[] books = new Book[3];
+  books[0] = new Book("Приключения", "Иванов И.И.");
+  books[1] = new Book("Словарь", "Петров П.П.");
+  books[2] = new Book("Энциклопедия", "Сидоров С.С.");
+
+  String[] bookTitles = {"Приключения", "Словарь", "Энциклопедия"};
+
+  System.out.println("\n| Действия Петрова В.В. |");
+  Reader petrov = readers[0];
+
+  System.out.println("\n| Метод takeBook |");
+  petrov.takeBook(3);
+  petrov.takeBook(bookTitles);
+  petrov.takeBook(books);
+
+  System.out.println("\n| Метод returnBook |");
+  petrov.returnBook(3);
+  petrov.returnBook(bookTitles);
+  petrov.returnBook(books);
+
+  System.out.println("\n| Действия Ивановой А.А. |");
+  Reader ivanova = readers[1];
+  ivanova.takeBook(2);
+  String[] ivanovaBooks = {"Поэзия", "Роман"};
+  ivanova.takeBook(ivanovaBooks);
+
+  System.out.println("\n| Действия Сидорова П.П. |");
+  Reader sidorov = readers[2];
+  Book[] sidorovBooks = {new Book("Учебник", "Автор А.А."), new Book("Задачник", "Автор Б.Б.")};
+  sidorov.takeBook(sidorovBooks);
+  sidorov.returnBook(sidorovBooks);
 }
+
+

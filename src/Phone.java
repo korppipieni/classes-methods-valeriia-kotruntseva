@@ -1,7 +1,7 @@
 public class Phone{
     String number;
     String model;
-    Double weight;
+    double weight;
 
     public Phone (String number, String model, double weight){
         this.number = number;
@@ -29,7 +29,7 @@ public class Phone{
     public void sendMessage(String... phoneNumbers){
         System.out.println("Сообщение будет отправлено на следующие номера:" );
         for (String phoneNumber : phoneNumbers){
-            System.out.println("- " + phoneNumber);
+            System.out.println(phoneNumber);
         }
     }
 }
